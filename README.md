@@ -31,7 +31,7 @@ Open `http://localhost:3000`.
 |---|---|
 | Port `3000` | Web UI |
 | `APP_URL` | The address you open Ghost-Hub at |
-| `ADMIN_PASSWORD` | Web login, 12+ characters |
+| `ADMIN_PASSWORD` | Web login. 8 characters is the enforced minimum; use 12+ |
 | `ENCRYPTION_KEY` | From `openssl rand -base64 32`. **Back it up**, or you'll have to reconnect every mailbox |
 | `DATABASE_URL` | PostgreSQL connection string (Compose sets this) |
 
