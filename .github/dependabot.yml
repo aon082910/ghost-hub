@@ -8,6 +8,13 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # eslint-plugin-react (via eslint-config-next) supports eslint up to 9; drop this when it supports 10.
+      - dependency-name: eslint
+        versions: [">=10"]
+      # typescript-eslint supports TypeScript below 6.1; drop this when it supports 7.
+      - dependency-name: typescript
+        versions: [">=6.1"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
