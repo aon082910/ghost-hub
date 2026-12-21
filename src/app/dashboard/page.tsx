@@ -57,7 +57,7 @@ function banner(sp: Params) {
 
 const chip = (active: boolean) =>
   `rounded-full border px-2.5 py-1 text-xs transition ${
-    active ? "border-emerald-700 bg-emerald-950/50 text-emerald-300" : "border-zinc-800 text-zinc-400 hover:border-zinc-600"
+    active ? "border-brand bg-brand-soft text-link" : "border-zinc-800 text-zinc-400 hover:border-zinc-600"
   }`;
 
 const fmtDate = (d: Date | null) => (d ? d.toLocaleDateString("en-US", { dateStyle: "medium" }) : "never");
@@ -116,7 +116,7 @@ export default async function Dashboard(props: PageProps<"/dashboard">) {
       {all.length === 0 ? (
         <section className="rounded-xl border border-zinc-800 bg-zinc-950 p-5 text-sm text-zinc-400">
           Nothing to show yet.{" "}
-          <Link href="/" className="text-emerald-400 underline">
+          <Link href="/" className="text-link underline">
             Connect a mailbox and run a scan
           </Link>{" "}
           to see every service you&apos;ve signed up for, scored by risk.
@@ -166,11 +166,11 @@ export default async function Dashboard(props: PageProps<"/dashboard">) {
               <h2 className="font-medium text-zinc-100">Your services</h2>
               <p className="text-xs text-zinc-500">
                 To-do list of what&apos;s left:{" "}
-                <a href="/api/export/checklist?format=md" download className="text-emerald-400 underline">
+                <a href="/api/export/checklist?format=md" download className="text-link underline">
                   Markdown
                 </a>{" "}
                 ·{" "}
-                <a href="/api/export/checklist?format=csv" download className="text-emerald-400 underline">
+                <a href="/api/export/checklist?format=csv" download className="text-link underline">
                   CSV
                 </a>
               </p>
@@ -269,7 +269,7 @@ function BreachPanel({
       {!status.enabled ? (
         <p className="mt-1 text-sm text-zinc-400">
           Breach lookups are turned off in{" "}
-          <Link href="/settings#breach" className="text-emerald-400 underline">
+          <Link href="/settings#breach" className="text-link underline">
             Settings
           </Link>
           , so Ghost-Hub makes no calls to Have I Been Pwned. Scores use only how you use each service.
@@ -322,7 +322,7 @@ function BreachPanel({
             ) : (
               <p className="mt-1 text-xs text-zinc-500">
                 Optional: add a Have I Been Pwned API key in{" "}
-                <Link href="/settings#breach" className="text-emerald-400 underline">
+                <Link href="/settings#breach" className="text-link underline">
                   Settings
                 </Link>{" "}
                 (a paid key from haveibeenpwned.com/API/Key) to check whether your own addresses appear in breaches. That confirms which breaches really
@@ -481,7 +481,7 @@ function DeleteSection({ s }: { s: ServiceRisk }) {
             href={`https://duckduckgo.com/?q=${encodeURIComponent(`how to delete ${s.name} account`)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-emerald-400 underline"
+            className="text-link underline"
           >
             search for how
           </a>
@@ -502,7 +502,7 @@ function DeleteSection({ s }: { s: ServiceRisk }) {
                 <p className="mt-1">
                   {g.notes.map((seg, i) =>
                     seg.href ? (
-                      <a key={i} href={seg.href} target="_blank" rel="noopener noreferrer" className="text-emerald-400 underline">
+                      <a key={i} href={seg.href} target="_blank" rel="noopener noreferrer" className="text-link underline">
                         {seg.text}
                       </a>
                     ) : (
@@ -513,12 +513,12 @@ function DeleteSection({ s }: { s: ServiceRisk }) {
               )}
               <div className="mt-1 flex flex-wrap items-center gap-3">
                 {g.openUrl && (
-                  <a href={g.openUrl} target="_blank" rel="noopener noreferrer" className="text-emerald-400 underline">
+                  <a href={g.openUrl} target="_blank" rel="noopener noreferrer" className="text-link underline">
                     Open the deletion page
                   </a>
                 )}
                 {g.mailto && (
-                  <a href={g.mailto} className="text-emerald-400 underline">
+                  <a href={g.mailto} className="text-link underline">
                     Email a deletion request
                   </a>
                 )}

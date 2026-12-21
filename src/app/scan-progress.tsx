@@ -43,7 +43,7 @@ export function ScanProgress({ scanId, initial }: { scanId: string; initial: Pro
       </div>
       <div className="h-1.5 overflow-hidden rounded-full bg-zinc-800">
         <div
-          className={`h-full rounded-full bg-emerald-500 transition-all ${pct === null ? "w-1/3 animate-pulse" : ""}`}
+          className={`h-full rounded-full bg-brand transition-all ${pct === null ? "w-1/3 animate-pulse" : ""}`}
           style={pct === null ? undefined : { width: `${pct}%` }}
         />
       </div>

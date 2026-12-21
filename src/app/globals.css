@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
+/* Look: Have I Been Pwned. Rules in DESIGN.md.
+   The pages use Tailwind's zinc names for grays; here they map to the reference's dark blue-grays,
+   so every page follows without renaming classes. `brand` and `link` are the blue. */
 :root {
-  --background: #09090b;
-  --foreground: #e4e4e7;
+  --background: #030304;
+  --foreground: #cfd7de;
   color-scheme: dark;
 }
 
@@ -13,8 +16,42 @@
   --font-mono: var(--font-geist-mono);
 }
 
+@theme {
+  --color-zinc-50: #f6f8fa;
+  --color-zinc-100: #e6ebef;
+  --color-zinc-200: #cfd7de;
+  --color-zinc-300: #b3bec7;
+  --color-zinc-400: #929ca4;
+  --color-zinc-500: #7f8b96;
+  --color-zinc-600: #5c6873;
+  --color-zinc-700: #24384a;
+  --color-zinc-800: #152b39;
+  --color-zinc-900: #0a141c;
+  --color-zinc-950: #030304;
+  --color-brand: #1d72a7;
+  --color-brand-hover: #185f8b;
+  --color-brand-ink: #f6f8fa;
+  --color-brand-soft: #0f2738;
+  --color-link: #77aaca;
+}
+
 body {
-  background: var(--background);
+  background:
+    radial-gradient(900px 420px at 50% -160px, rgba(29, 114, 167, 0.22), transparent 70%),
+    var(--background);
+  background-repeat: no-repeat;
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+
+/* The body is a flex column and each page's <main> has auto side margins, which made it as wide as its
+   widest line on a phone. Fill the width instead (max-w-* still caps it). */
+body > main {
+  width: 100%;
+  min-width: 0;
 }

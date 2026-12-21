@@ -34,7 +34,7 @@ const isOpen = (n: NewsletterRow) => n.status === "subscribed" || n.status === "
 
 const chip = (active: boolean) =>
   `rounded-full border px-2.5 py-1 text-xs transition ${
-    active ? "border-emerald-700 bg-emerald-950/50 text-emerald-300" : "border-zinc-800 text-zinc-400 hover:border-zinc-600"
+    active ? "border-brand bg-brand-soft text-link" : "border-zinc-800 text-zinc-400 hover:border-zinc-600"
   }`;
 const smallBtn = "rounded-md border border-zinc-700 px-2 py-0.5 text-xs text-zinc-300 transition hover:border-zinc-500";
 const fmt = (d: Date) => d.toLocaleDateString("en-US", { dateStyle: "medium" });
@@ -106,7 +106,7 @@ export default async function Newsletters(props: PageProps<"/newsletters">) {
       {all.length === 0 ? (
         <section className="rounded-xl border border-zinc-800 bg-zinc-950 p-5 text-sm text-zinc-400">
           No newsletters found yet.{" "}
-          <Link href="/" className="text-emerald-400 underline">
+          <Link href="/" className="text-link underline">
             Scan a mailbox
           </Link>{" "}
           to find the senders that email you in bulk.
@@ -126,7 +126,7 @@ export default async function Newsletters(props: PageProps<"/newsletters">) {
               <span>
                 {pending.length} unsubscribe{pending.length === 1 ? "" : "s"} waiting for your review. Nothing has been sent.
               </span>
-              <Link href="/newsletters/review" className="rounded-md bg-emerald-500 px-3 py-1 text-xs font-medium text-zinc-950 hover:bg-emerald-400">
+              <Link href="/newsletters/review" className="rounded-lg bg-brand px-3 py-1 text-xs font-medium text-brand-ink hover:bg-brand-hover">
                 Review
               </Link>
             </p>
@@ -175,7 +175,7 @@ export default async function Newsletters(props: PageProps<"/newsletters">) {
                   <SelectToolbar label="Select all one-click" />
                   <button
                     formAction={queueForReview}
-                    className="rounded-md bg-emerald-500 px-3 py-1.5 text-xs font-medium text-zinc-950 transition hover:bg-emerald-400"
+                    className="rounded-lg bg-brand px-3 py-1.5 text-xs font-medium text-brand-ink transition hover:bg-brand-hover"
                   >
                     Review selected
                   </button>
@@ -217,7 +217,7 @@ function SenderRow({ n, showMailbox }: { n: NewsletterRow; showMailbox: boolean 
         value={n.id}
         disabled={!selectable}
         aria-label={`Select ${title}`}
-        className="mt-1 h-4 w-4 shrink-0 accent-emerald-500 disabled:opacity-30"
+        className="mt-1 h-4 w-4 shrink-0 accent-brand disabled:opacity-30"
       />
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -274,11 +274,11 @@ function Manual({ n }: { n: NewsletterRow }) {
   return (
     <div className="mt-1 flex flex-wrap items-center gap-2 text-xs">
       {m.method === "link" ? (
-        <a href={m.url} target="_blank" rel="noopener noreferrer" className="text-emerald-400 underline">
+        <a href={m.url} target="_blank" rel="noopener noreferrer" className="text-link underline">
           Open unsubscribe page ({new URL(m.url).hostname})
         </a>
       ) : (
-        <a href={m.mailto} className="text-emerald-400 underline">
+        <a href={m.mailto} className="text-link underline">
           Open in your mail app
         </a>
       )}

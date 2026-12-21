@@ -33,8 +33,8 @@ function banner(sp: Params) {
 const SOURCE_TEXT: Record<Source, string> = { ui: "Saved here", env: "From the environment (.env or container settings)", none: "Not set" };
 const input = "w-full rounded-md border border-zinc-700 bg-zinc-900 px-2.5 py-1.5 text-sm text-zinc-100 placeholder:text-zinc-600";
 const btn = "rounded-md border border-zinc-700 px-3 py-1.5 text-xs text-zinc-300 transition hover:border-zinc-500";
-const primary = "rounded-md bg-emerald-500 px-3 py-1.5 text-xs font-medium text-zinc-950 transition hover:bg-emerald-400";
-const link = "text-emerald-400 underline";
+const primary = "rounded-lg bg-brand px-3 py-1.5 text-xs font-medium text-brand-ink transition hover:bg-brand-hover";
+const link = "text-link underline";
 
 export default async function Settings(props: PageProps<"/settings">) {
   await requireSession();
@@ -172,7 +172,7 @@ export default async function Settings(props: PageProps<"/settings">) {
         </p>
         <form action={saveBreach} className="mt-4 space-y-3">
           <label className="flex items-center gap-2 text-sm text-zinc-200">
-            <input type="checkbox" name="enabled" defaultChecked={hibp.enabled.value} className="accent-emerald-500" />
+            <input type="checkbox" name="enabled" defaultChecked={hibp.enabled.value} className="accent-brand" />
             Use Have I Been Pwned at all
             <span className="text-xs text-zinc-500">({SOURCE_TEXT[hibp.enabled.source]})</span>
           </label>

@@ -19,7 +19,7 @@ export default async function Review() {
         {n === 0 ? (
           <p className="mt-2 text-sm text-zinc-400">
             Nothing is waiting.{" "}
-            <Link href="/newsletters" className="text-emerald-400 underline">
+            <Link href="/newsletters" className="text-link underline">
               Back to newsletters
             </Link>
           </p>
@@ -63,7 +63,7 @@ export default async function Review() {
             <div className="mt-4 flex flex-wrap items-center gap-3">
               <button
                 formAction={approveReviewed}
-                className="rounded-lg bg-emerald-500 px-4 py-2 text-sm font-medium text-zinc-950 transition hover:bg-emerald-400"
+                className="rounded-xl bg-brand px-4 py-2 text-sm font-medium text-brand-ink transition hover:bg-brand-hover"
               >
                 Approve and unsubscribe from {n} sender{n === 1 ? "" : "s"}
               </button>

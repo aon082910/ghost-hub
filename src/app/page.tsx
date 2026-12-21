@@ -193,10 +193,10 @@ export default async function Home(props: PageProps<"/">) {
               ))}
             </select>
             <label className="flex items-center gap-1 text-xs text-zinc-400">
-              <input type="checkbox" name="includeJunk" className="accent-emerald-500" />
+              <input type="checkbox" name="includeJunk" className="accent-brand" />
               Include spam, trash &amp; sent
             </label>
-            <button className="rounded-md bg-emerald-500 px-3 py-1 text-xs font-medium text-zinc-950 transition hover:bg-emerald-400">Scan all</button>
+            <button className="rounded-lg bg-brand px-3 py-1 text-xs font-medium text-brand-ink transition hover:bg-brand-hover">Scan all</button>
           </form>
         )}
 
@@ -206,14 +206,14 @@ export default async function Home(props: PageProps<"/">) {
               <a
                 key={p.id}
                 href={`/api/auth/${p.id}/start`}
-                className="rounded-lg bg-emerald-500 px-4 py-2 text-sm font-medium text-zinc-950 transition hover:bg-emerald-400"
+                className="rounded-xl bg-brand px-4 py-2 text-sm font-medium text-brand-ink transition hover:bg-brand-hover"
               >
                 {connections.some((c) => c.provider === p.id) ? `Add another ${PROVIDER_NAME[p.id]} account` : `Connect ${PROVIDER_NAME[p.id]}`}
               </a>
             ) : (
               <span key={p.id} className="rounded-lg border border-dashed border-zinc-700 px-3 py-2 text-xs text-zinc-500">
                 {PROVIDER_NAME[p.id]}:{" "}
-                <Link href={`/settings#${p.id}`} className="text-emerald-400 underline">
+                <Link href={`/settings#${p.id}`} className="text-link underline">
                   set it up in Settings
                 </Link>
               </span>
@@ -246,7 +246,7 @@ export default async function Home(props: PageProps<"/">) {
             </p>
             <Link
               href="/dashboard"
-              className="rounded-md bg-emerald-500 px-3 py-1 text-xs font-medium text-zinc-950 transition hover:bg-emerald-400"
+              className="rounded-lg bg-brand px-3 py-1 text-xs font-medium text-brand-ink transition hover:bg-brand-hover"
             >
               Open dashboard
             </Link>
@@ -326,7 +326,7 @@ function ScanStatus({ mailbox, scan }: { mailbox: string; scan: LatestScan }) {
           className="flex items-center gap-1 text-xs text-zinc-400"
           title="Also read the Spam, Trash, Sent and Drafts folders, which are normally skipped. Useful for an old mailbox: it finds sign-ups that were deleted or filed as spam."
         >
-          <input type="checkbox" name="includeJunk" className="accent-emerald-500" />
+          <input type="checkbox" name="includeJunk" className="accent-brand" />
           Include spam, trash &amp; sent
         </label>
         {scan && (
@@ -334,11 +334,11 @@ function ScanStatus({ mailbox, scan }: { mailbox: string; scan: LatestScan }) {
             className="flex items-center gap-1 text-xs text-zinc-400"
             title="Forget the counts from earlier scans and recount every message. Your decisions (deleted, kept, unsubscribed) are kept."
           >
-            <input type="checkbox" name="fresh" className="accent-emerald-500" />
+            <input type="checkbox" name="fresh" className="accent-brand" />
             Start over
           </label>
         )}
-        <button className="rounded-md bg-emerald-500 px-3 py-1 text-xs font-medium text-zinc-950 transition hover:bg-emerald-400">
+        <button className="rounded-lg bg-brand px-3 py-1 text-xs font-medium text-brand-ink transition hover:bg-brand-hover">
           {scan ? "Scan again" : "Scan"}
         </button>
       </form>

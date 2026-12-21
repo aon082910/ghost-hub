@@ -6,7 +6,7 @@ import { connectImap, type ConnectImapState } from "./actions";
 export type PresetOption = { id: string; label: string; appPasswordUrl: string | null; needsHost: boolean };
 
 const field =
-  "w-full rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 text-sm text-zinc-100 outline-none focus:border-emerald-500";
+  "w-full rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 text-sm text-zinc-100 outline-none focus:border-brand";
 
 export function ImapForm({ presets }: { presets: PresetOption[] }) {
   const [state, action, pending] = useActionState<ConnectImapState, FormData>(connectImap, {});
@@ -55,7 +55,7 @@ export function ImapForm({ presets }: { presets: PresetOption[] }) {
           <>
             {" "}
             Create one in your{" "}
-            <a href={preset.appPasswordUrl} target="_blank" rel="noreferrer" className="text-emerald-400 underline">
+            <a href={preset.appPasswordUrl} target="_blank" rel="noreferrer" className="text-link underline">
               {preset.label} security settings
             </a>
             .
@@ -72,7 +72,7 @@ export function ImapForm({ presets }: { presets: PresetOption[] }) {
       <button
         type="submit"
         disabled={pending}
-        className="rounded-lg bg-emerald-500 px-4 py-2 text-sm font-medium text-zinc-950 transition hover:bg-emerald-400 disabled:opacity-60"
+        className="rounded-xl bg-brand px-4 py-2 text-sm font-medium text-brand-ink transition hover:bg-brand-hover disabled:opacity-60"
       >
         {pending ? "Checking login..." : "Connect"}
       </button>
