@@ -4,11 +4,11 @@ Read this before you change the pages in `src/app/` or `src/app/globals.css`. It
 
 ## Reference
 
-**Have I Been Pwned** (haveibeenpwned.com, the breach lookup). Ghost-Hub already uses its breach data, and people know its look as "the place you check whether you were in a breach". Values below come from haveibeenpwned.com (read 2026-12-20): near-black page `#030304`, dark navy `#152b39`, blue `#1d72a7` for buttons with light text `#f6f8fa`, gray-blue body text `#929ca4`, soft blue links `#77aaca`, 8px cards with a faint blue ring, 12px buttons.
+**Have I Been Pwned** (haveibeenpwned.com, the breach lookup). Ghost-Hub already uses its breach data, and people know its look as "the place you check whether you were in a breach". Values below come from haveibeenpwned.com (read 2026-12-20): near-black page, one color for buttons and links, 8px cards with a faint ring, 12px buttons.
 
-- A near-black page with a soft blue glow at the top.
-- Cards are near-black with a thin navy line and 12px corners.
-- One blue for buttons, links, the current page and chosen filters.
+- A near-black page with a soft violet glow at the top.
+- Cards are near-black with a thin violet-gray line and 12px corners.
+- One violet for buttons, links, the current page and chosen filters.
 - Green and red keep their meaning: done or safe is green, a problem or breach is red, a warning is amber.
 - Headings in white, body text in blue-gray. Calm and plain, no decoration.
 
@@ -16,25 +16,26 @@ What we change on purpose:
 
 - The reference font (Switzer) is not bundled. Ghost-Hub keeps Geist and Geist Mono from `next/font`, which are built into the app at build time.
 - Ghost-Hub stays dark only, as before.
+- The colors are our own violet and violet-grays, not the reference's blue and navy.
 - No logo, wording or icons from the reference.
 
 ## How the colors work
 
-The pages use Tailwind's `zinc-*` names for every gray. `globals.css` maps those names to the reference's blue-grays in `@theme`, so all pages follow without renaming classes. The blue has its own names.
+The pages use Tailwind's `zinc-*` names for every gray. `globals.css` maps those names to our violet-grays in `@theme`, so all pages follow without renaming classes. The violet has its own names.
 
 | Class name | Value | Use |
 |---|---|---|
-| `zinc-950` | `#030304` | Page, card fill. |
-| `zinc-900` | `#0a141c` | Inputs, code boxes, quiet chips. |
-| `zinc-800` | `#152b39` | Card lines, header line. |
-| `zinc-700` | `#24384a` | Stronger lines, quiet button lines. |
+| `zinc-950` | `#08070c` | Page, card fill. |
+| `zinc-900` | `#13111b` | Inputs, code boxes, quiet chips. |
+| `zinc-800` | `#2a2640` | Card lines, header line. |
+| `zinc-700` | `#3a3556` | Stronger lines, quiet button lines. |
 | `zinc-600` / `500` | `#5c6873` / `#7f8b96` | Hints / small labels (500 passes AA on 950 and 900). |
 | `zinc-400` | `#929ca4` | Body text. |
 | `zinc-300`...`50` | `#b3bec7`...`#f6f8fa` | Brighter text; `zinc-50` for headings and the current page. |
-| `brand` / `brand-hover` | `#1d72a7` / `#185f8b` | Main buttons, progress bars, checkboxes, focus line on inputs. |
-| `brand-ink` | `#f6f8fa` | Text on `brand` (4.9:1). |
-| `brand-soft` | `#0f2738` | Chosen filter chip fill (with `border-brand text-link`). |
-| `link` | `#77aaca` | Text links. |
+| `brand` / `brand-hover` | `#6a53c0` / `#5743a3` | Main buttons, progress bars, checkboxes, focus line on inputs. |
+| `brand-ink` | `#f6f8fa` | Text on `brand` (5.5:1). |
+| `brand-soft` | `#231d42` | Chosen filter chip fill (with `border-brand text-link`). |
+| `link` | `#b3a4f2` | Text links. |
 | `emerald-*`, `red-*`, `amber-*`, `sky-*` | Tailwind | Status only: done, error, warning, info. |
 
 ## Fonts
