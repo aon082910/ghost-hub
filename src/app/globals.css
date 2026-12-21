@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
-/* Look: Have I Been Pwned. Rules in DESIGN.md.
-   The pages use Tailwind's zinc names for grays; here they map to the reference's dark blue-grays,
-   so every page follows without renaming classes. `brand` and `link` are the blue. */
+/* Layout: Have I Been Pwned. Colors: our own. Rules in DESIGN.md.
+   The pages use Tailwind's zinc names for grays; here they map to our dark violet-grays,
+   so every page follows without renaming classes. `brand` and `link` are the violet. */
 :root {
-  --background: #030304;
+  --background: #08070c;
   --foreground: #cfd7de;
   color-scheme: dark;
 }
@@ -24,20 +24,20 @@
   --color-zinc-400: #929ca4;
   --color-zinc-500: #7f8b96;
   --color-zinc-600: #5c6873;
-  --color-zinc-700: #24384a;
-  --color-zinc-800: #152b39;
-  --color-zinc-900: #0a141c;
-  --color-zinc-950: #030304;
-  --color-brand: #1d72a7;
-  --color-brand-hover: #185f8b;
+  --color-zinc-700: #3a3556;
+  --color-zinc-800: #2a2640;
+  --color-zinc-900: #13111b;
+  --color-zinc-950: #08070c;
+  --color-brand: #6a53c0;
+  --color-brand-hover: #5743a3;
   --color-brand-ink: #f6f8fa;
-  --color-brand-soft: #0f2738;
-  --color-link: #77aaca;
+  --color-brand-soft: #231d42;
+  --color-link: #b3a4f2;
 }
 
 body {
   background:
-    radial-gradient(900px 420px at 50% -160px, rgba(29, 114, 167, 0.22), transparent 70%),
+    radial-gradient(900px 420px at 50% -160px, rgba(109, 86, 196, 0.24), transparent 70%),
     var(--background);
   background-repeat: no-repeat;
   color: var(--foreground);
