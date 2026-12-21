@@ -89,7 +89,7 @@ upgrades are designed to keep your data. Back up the database first if you want 
 ```bash
 git clone https://github.com/aon082910/ghost-hub.git
 cd ghost-hub
-docker build --build-arg VERSION=0.1.0 -t allornothing/ghost-hub:latest .
+docker build --build-arg VERSION=0.2.0 -t allornothing/ghost-hub:latest .
 ```
 
 The build needs internet access (it downloads fonts and npm packages). Push it to a registry you control and change
