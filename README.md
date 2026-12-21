@@ -2,7 +2,7 @@
 
 A self-hosted digital-footprint cleaner. Connect your mailboxes and Ghost-Hub finds the accounts tied to them, shows which have been in breaches, and helps you clean up, all on your own hardware.
 
-> **Pre-release (0.1).** It's built and tested against fake mail servers but not yet against real accounts, so expect rough edges and please report them.
+> **Pre-release (0.2).** Yahoo and Gmail have been tried with real mailboxes. Outlook has only been tested against a fake server, so expect rough edges and please report them.
 
 What it does:
 

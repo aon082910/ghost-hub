@@ -3,9 +3,28 @@
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com), and the project
 uses [Semantic Versioning](https://semver.org) (0.x means the interface may still change).
 
-## [0.1.0] - Unreleased
+## [0.2.0] - 2026-12-21
 
-First pre-release. Built and tested against fake provider servers; not yet run against real accounts.
+### Changed
+
+- **New look**: near-black pages, navy lines and a blue accent, with the design rules in `DESIGN.md`.
+- The Docker image and CI run on Node 26.
+- Dependencies updated, including Next.js 16.5, React 19.3 and TypeScript 6.
+- Shorter README. The password notes in `.env.example` now match what the app enforces (at least 8 characters, 12 or
+  more recommended).
+
+### Tested against real accounts
+
+- Yahoo (IMAP) and Gmail (Google sign-in) were connected and scanned with real mailboxes on 2026-10-04.
+
+### Known limitations
+
+- Outlook / Microsoft 365 and a second Gmail account have only been tested against fake servers.
+- The Unraid install guide has not been followed end to end on a real server yet.
+
+## [0.1.0] - 2026-10-04
+
+First pre-release, published as a Docker image only. Built and tested against fake provider servers.
 
 ### Added
 
