@@ -19,7 +19,7 @@ export function LoginForm() {
           required
           autoFocus
           autoComplete="current-password"
-          className="w-full rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 text-zinc-100 outline-none focus:border-emerald-500"
+          className="w-full rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 text-zinc-100 outline-none focus:border-brand"
         />
       </div>
       {state.error && (
@@ -30,7 +30,7 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-lg bg-emerald-500 px-3 py-2 font-medium text-zinc-950 transition hover:bg-emerald-400 disabled:opacity-60"
+        className="w-full rounded-xl bg-brand px-3 py-2 font-medium text-brand-ink transition hover:bg-brand-hover disabled:opacity-60"
       >
         {pending ? "Signing in..." : "Sign in"}
       </button>

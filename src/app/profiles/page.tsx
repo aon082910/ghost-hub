@@ -127,7 +127,7 @@ export default async function Profiles(props: PageProps<"/profiles">) {
             <form>
               <button
                 formAction={checkProfiles}
-                className="rounded-lg bg-emerald-500 px-4 py-2 text-sm font-medium text-zinc-950 transition hover:bg-emerald-400"
+                className="rounded-xl bg-brand px-4 py-2 text-sm font-medium text-brand-ink transition hover:bg-brand-hover"
               >
                 Check now
               </button>
@@ -154,7 +154,7 @@ export default async function Profiles(props: PageProps<"/profiles">) {
 
       {groups.length === 0 && (
         <p className="mt-4 text-xs text-zinc-500">
-          Need an address to look up? <Link href="/" className="text-emerald-400 underline">Connect a mailbox</Link> first.
+          Need an address to look up? <Link href="/" className="text-link underline">Connect a mailbox</Link> first.
         </p>
       )}
     </main>
@@ -175,7 +175,7 @@ function GroupResults({ g }: { g: ProfileGroup }) {
                 {f.name}
                 {f.via && <span className="ml-2 text-xs text-zinc-500">linked via {f.via}</span>}
               </div>
-              <a href={f.url} target="_blank" rel="noopener noreferrer" className="shrink-0 text-xs text-emerald-400 underline">
+              <a href={f.url} target="_blank" rel="noopener noreferrer" className="shrink-0 text-xs text-link underline">
                 Open
               </a>
             </li>

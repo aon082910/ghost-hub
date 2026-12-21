@@ -16,7 +16,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
         </p>
         {error.digest && <p className="font-mono text-xs text-zinc-600">Reference: {error.digest}</p>}
         <div className="flex justify-center gap-3">
-          <button onClick={reset} className="rounded-lg bg-emerald-500 px-4 py-2 text-sm font-medium text-zinc-950 transition hover:bg-emerald-400">
+          <button onClick={reset} className="rounded-xl bg-brand px-4 py-2 text-sm font-medium text-brand-ink transition hover:bg-brand-hover">
             Try again
           </button>
           <Link href="/" className="rounded-lg border border-zinc-700 px-4 py-2 text-sm text-zinc-300 transition hover:border-zinc-500">
