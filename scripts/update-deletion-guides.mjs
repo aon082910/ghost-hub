@@ -7,7 +7,7 @@ import fs from "node:fs";
 
 const BASE = "https://raw.githubusercontent.com/jdm-contrib/jdm/master";
 const OUT = new URL("../src/lib/deletion/", import.meta.url);
-const UA = "Ghost-Hub (dataset update; +https://github.com/aon082910/ghost-hub)";
+const UA = "Ghost-Hub (dataset update; +https://github.com/AllorNothingHQ/ghost-hub)";
 const DIFFICULTIES = new Set(["easy", "medium", "hard", "impossible", "limited"]);
 
 const get = async (path) => {

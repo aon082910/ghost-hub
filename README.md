@@ -10,14 +10,14 @@ What it does:
 - **Scores the risk.** Each service gets a 0-100 score with a plain explanation, using public breach data.
 - **Helps you clean up.** Bulk newsletter unsubscribe and step-by-step account deletion guides. Nothing happens without your approval, and it never deletes an account for you.
 
-Image: [allornothing/ghost-hub](https://hub.docker.com/r/allornothing/ghost-hub) · Source: [aon082910/ghost-hub](https://github.com/aon082910/ghost-hub)
+Image: [allornothing/ghost-hub](https://hub.docker.com/r/allornothing/ghost-hub) · Source: [AllorNothingHQ/ghost-hub](https://github.com/AllorNothingHQ/ghost-hub)
 
 ## Install
 
 **Docker Compose:**
 
 ```bash
-git clone https://github.com/aon082910/ghost-hub.git
+git clone https://github.com/AllorNothingHQ/ghost-hub.git
 cd ghost-hub
 cp .env.example .env    # fill in the four required values below
 docker compose up -d --build
@@ -39,4 +39,4 @@ Gmail and Outlook need your own OAuth app, about five minutes each. Guides are i
 
 ## Help
 
-[Open an issue](https://github.com/aon082910/ghost-hub/issues). Use it on your own accounts only. MIT licensed.
+[Open an issue](https://github.com/AllorNothingHQ/ghost-hub/issues). Use it on your own accounts only. MIT licensed.

@@ -17,8 +17,8 @@ WORKDIR /app
 ARG VERSION=dev
 LABEL org.opencontainers.image.title="Ghost-Hub" \
       org.opencontainers.image.description="Self-hosted digital-footprint cleaner" \
-      org.opencontainers.image.source="https://github.com/aon082910/ghost-hub" \
-      org.opencontainers.image.url="https://github.com/aon082910/ghost-hub" \
+      org.opencontainers.image.source="https://github.com/AllorNothingHQ/ghost-hub" \
+      org.opencontainers.image.url="https://github.com/AllorNothingHQ/ghost-hub" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.version="${VERSION}"
 ENV NODE_ENV=production \

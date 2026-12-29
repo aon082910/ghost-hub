@@ -2,7 +2,7 @@ import { z } from "zod";
 import { devOverride } from "../dev-override";
 
 /** HIBP requires a descriptive User-Agent on every request. */
-export const HIBP_USER_AGENT = "Ghost-Hub (self-hosted; +https://github.com/aon082910/ghost-hub)";
+export const HIBP_USER_AGENT = "Ghost-Hub (self-hosted; +https://github.com/AllorNothingHQ/ghost-hub)";
 
 const base = () => devOverride("HIBP_BASE_URL", "https://haveibeenpwned.com/api/v3");
 
