@@ -87,7 +87,7 @@ upgrades are designed to keep your data. Back up the database first if you want 
 ## Building the image yourself
 
 ```bash
-git clone https://github.com/aon082910/ghost-hub.git
+git clone https://github.com/AllorNothingHQ/ghost-hub.git
 cd ghost-hub
 docker build --build-arg VERSION=0.2.0 -t allornothing/ghost-hub:latest .
 ```

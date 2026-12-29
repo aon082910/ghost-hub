@@ -2,7 +2,7 @@ import https from "node:https";
 import { UnsafeUrlError, allowPrivateTargets, assertSafeUrl, safeLookup } from "./ssrf";
 
 export const ONE_CLICK_BODY = "List-Unsubscribe=One-Click"; // RFC 8058
-export const USER_AGENT = "Ghost-Hub (self-hosted unsubscribe; +https://github.com/aon082910/ghost-hub)";
+export const USER_AGENT = "Ghost-Hub (self-hosted unsubscribe; +https://github.com/AllorNothingHQ/ghost-hub)";
 const TIMEOUT_MS = 15_000;
 
 export type TransportRequest = {

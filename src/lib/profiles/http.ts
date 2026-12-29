@@ -1,7 +1,7 @@
 import https from "node:https";
 import { allowPrivateTargets, assertSafeUrl, safeLookup } from "../newsletters/ssrf";
 
-export const USER_AGENT = "Ghost-Hub (self-hosted profile check; +https://github.com/aon082910/ghost-hub)";
+export const USER_AGENT = "Ghost-Hub (self-hosted profile check; +https://github.com/AllorNothingHQ/ghost-hub)";
 const TIMEOUT_MS = 10_000;
 const MAX_BYTES = 64 * 1024;
 const MAX_HOPS = 3;

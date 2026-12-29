@@ -6,11 +6,11 @@
   "author": "aon082910",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/aon082910/ghost-hub.git"
+    "url": "git+https://github.com/AllorNothingHQ/ghost-hub.git"
   },
-  "homepage": "https://github.com/aon082910/ghost-hub#readme",
+  "homepage": "https://github.com/AllorNothingHQ/ghost-hub#readme",
   "bugs": {
-    "url": "https://github.com/aon082910/ghost-hub/issues"
+    "url": "https://github.com/AllorNothingHQ/ghost-hub/issues"
   },
   "keywords": [
     "self-hosted",
