@@ -3,6 +3,14 @@
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com), and the project
 uses [Semantic Versioning](https://semver.org) (0.x means the interface may still change).
 
+## [0.2.1] - 2026-12-29
+
+### Changed
+
+- New main color, marks and soft fills. All text still passes WCAG AA in light and dark mode.
+- Dependencies updated, including `imapflow` and `tldts`.
+- The project moved to `https://github.com/AllorNothingHQ/ghost-hub`. Old links still work.
+
 ## [0.2.0] - 2026-12-21
 
 ### Changed
