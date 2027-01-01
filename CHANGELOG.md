@@ -3,7 +3,7 @@
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com), and the project
 uses [Semantic Versioning](https://semver.org) (0.x means the interface may still change).
 
-## [Unreleased]
+## [0.2.2] - 2027-01-01
 
 ### Fixed
 
