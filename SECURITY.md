@@ -44,9 +44,10 @@ ids. It never stores message bodies, attachments or subjects. Mailbox access is 
 ## Known limits
 
 - The login rate limiter is in memory and keys on `X-Forwarded-For`, so it resets on restart and trusts your proxy to
-  set that header honestly. The global limit counts wrong passwords only and never refuses the correct one, so nobody
-  can lock you out. In return, it doesn't stop someone who can fake that header from guessing on. Use a long password
-  and don't expose Ghost-Hub directly to the internet.
+  set that header honestly. The global limit counts wrong passwords only and never refuses the correct one, so it can't
+  be used to lock you out. In return, it doesn't stop someone who can fake that header from guessing on. The per-client
+  limit refuses every password for 15 minutes after five wrong ones, so someone who shares or fakes your address can
+  still block you. Use a long password and don't expose Ghost-Hub directly to the internet.
 - Signing out removes the session cookie from that browser only. A copy of the cookie keeps working until it expires
   (7 days). Changing `ADMIN_PASSWORD` ends every session at once.
 - Security headers don't include a script-source policy (that would need per-request nonces), and HSTS is left to your

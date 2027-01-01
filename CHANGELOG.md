@@ -10,7 +10,8 @@ uses [Semantic Versioning](https://semver.org) (0.x means the interface may stil
 - Disconnecting a mailbox stops its running scan first, so "Disconnect and delete data" leaves nothing behind.
 - A sender marked "Keep" is never unsubscribed, even if it was already waiting for review.
 - Cancelling a scan no longer waits for a mail server that has stopped answering.
-- Wrong passwords tried by others can't lock the owner out of the login page.
+- The login limit shared by all clients no longer refuses the correct password, so others can't use it up to lock the
+  owner out.
 
 ### Security
 
