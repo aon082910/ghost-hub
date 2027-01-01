@@ -5,8 +5,13 @@ import { getEnv } from "./env";
 export const SESSION_COOKIE = "ghosthub_session";
 export const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7;
 
+/** Depends on the admin password too, so changing it ends every session that was started with the old one. */
+function signingKey(): Buffer {
+  return createHmac("sha256", deriveKey("session")).update(getEnv().ADMIN_PASSWORD).digest();
+}
+
 function sign(payload: string): string {
-  return createHmac("sha256", deriveKey("session")).update(payload).digest("base64url");
+  return createHmac("sha256", signingKey()).update(payload).digest("base64url");
 }
 
 /** Token format: `<expiryUnixSeconds>.<hmac>`. Stateless; expires on its own. */

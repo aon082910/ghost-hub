@@ -60,6 +60,14 @@ describe("session", () => {
     expect(verifySessionToken(token)).toBe(false);
   });
 
+  it("changing the admin password signs every browser out", () => {
+    const token = createSessionToken();
+    process.env.ADMIN_PASSWORD = "another-password";
+    resetEnvCache();
+    expect(verifySessionToken(token)).toBe(false);
+    expect(verifySessionToken(createSessionToken())).toBe(true);
+  });
+
   it("checks the admin password", () => {
     expect(checkAdminPassword("correct-horse")).toBe(true);
     expect(checkAdminPassword("wrong")).toBe(false);
