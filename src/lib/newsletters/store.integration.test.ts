@@ -244,6 +244,57 @@ describe.skipIf(!url)("newsletter store (integration)", () => {
     expect(await store.setKept(s.id, false)).toBe(false); // not currently kept
   });
 
+  it("keeping a sender takes it off the review list, and approving everything doesn't contact it", async () => {
+    const kept = await add({ senderEmail: "kept@x.com" });
+    const other = await add({ senderEmail: "other@x.com" });
+    await store.queueUnsubscribes([kept.id, other.id]);
+    await store.setKept(kept.id, true);
+    expect((await store.listPending()).map((p) => p.senderEmail)).toEqual(["other@x.com"]);
+    expect((await actionsFor(kept.id)).map((a) => a.status)).toEqual(["rejected"]);
+
+    const t = transportOk();
+    expect(await store.approvePending({ transport: t })).toMatchObject({ succeeded: 1, failed: 0 });
+    expect(t).toHaveBeenCalledTimes(1);
+    expect((await newsletter(kept.id)).status).toBe("ignored");
+
+    await store.setKept(kept.id, false); // putting it back doesn't bring the old request back
+    expect(await store.listPending()).toHaveLength(0);
+  });
+
+  it("never contacts a sender that was kept or unsubscribed by hand, even if a request for it is still waiting", async () => {
+    // Requests like these are left over from versions that didn't clear them.
+    const kept = await add({ senderEmail: "kept@x.com", status: "ignored" });
+    const byHand = await add({ senderEmail: "byhand@x.com", status: "unsubscribed" });
+    for (const r of [kept, byHand]) await db.insert(schema.actions).values({ kind: "unsubscribe", targetType: "newsletter", targetId: r.id, status: "pending" });
+    expect(await store.listPending()).toHaveLength(0);
+
+    const t = transportOk();
+    expect(await store.approvePending({ transport: t })).toEqual({ succeeded: 0, failed: 0, results: [] });
+    expect(t).not.toHaveBeenCalled();
+    expect((await newsletter(kept.id)).status).toBe("ignored");
+    expect((await newsletter(byHand.id)).status).toBe("unsubscribed");
+    expect((await actionsFor(kept.id)).map((a) => a.status)).toEqual(["rejected"]);
+    expect((await actionsFor(byHand.id)).map((a) => a.status)).toEqual(["rejected"]);
+  });
+
+  it("putting a kept sender back drops a request left waiting from before", async () => {
+    const s = await add({ senderEmail: "a@x.com", status: "ignored" });
+    await db.insert(schema.actions).values({ kind: "unsubscribe", targetType: "newsletter", targetId: s.id, status: "pending" });
+    await store.setKept(s.id, false);
+    expect(await store.listPending()).toHaveLength(0);
+  });
+
+  it("a request that fails after you chose to keep the sender leaves it kept", async () => {
+    const s = await add({ senderEmail: "a@x.com" });
+    await store.queueUnsubscribes([s.id]);
+    const t = vi.fn<Transport>(async () => {
+      await store.setKept(s.id, true);
+      return { status: 500 };
+    });
+    expect(await store.approvePending({ transport: t })).toMatchObject({ succeeded: 0, failed: 1 });
+    expect((await newsletter(s.id)).status).toBe("ignored");
+  });
+
   it("wiping a mailbox removes its newsletters and their review log, and only those", async () => {
     await mailboxes.saveConnection({ provider: "google", mailbox: A, refreshToken: "rt", scopes: "s" });
     const mine = await add({ senderEmail: "a@x.com", mailbox: A });

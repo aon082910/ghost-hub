@@ -45,6 +45,7 @@ export const isSkippedFolder = (f: { path: string; specialUse?: string; flags?: 
 
 /** Reads message headers over IMAP, one folder at a time, newest first. Bodies are never requested. */
 export class ImapSource implements MailSource {
+  private connecting = false;
   private connected = false;
   private readonly folders = new Map<boolean, Promise<{ path: string; specialUse?: string }[]>>();
 
@@ -52,6 +53,7 @@ export class ImapSource implements MailSource {
 
   private async ensureConnected() {
     if (!this.connected) {
+      this.connecting = true;
       await this.client.connect();
       this.connected = true;
     }
@@ -119,7 +121,11 @@ export class ImapSource implements MailSource {
   }
 
   async close() {
-    if (!this.connected) return;
+    if (!this.connected) {
+      // Cancelled before the server answered: there's nobody to say goodbye to, so just drop the connection.
+      if (this.connecting) this.client.close();
+      return;
+    }
     try {
       await this.client.logout();
     } catch {

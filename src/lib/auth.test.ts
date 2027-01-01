@@ -60,6 +60,14 @@ describe("session", () => {
     expect(verifySessionToken(token)).toBe(false);
   });
 
+  it("changing the admin password signs every browser out", () => {
+    const token = createSessionToken();
+    process.env.ADMIN_PASSWORD = "another-password";
+    resetEnvCache();
+    expect(verifySessionToken(token)).toBe(false);
+    expect(verifySessionToken(createSessionToken())).toBe(true);
+  });
+
   it("checks the admin password", () => {
     expect(checkAdminPassword("correct-horse")).toBe(true);
     expect(checkAdminPassword("wrong")).toBe(false);
@@ -92,6 +100,17 @@ describe("rate limiter", () => {
     expect([1, 2, 3, 4].map(() => l.hit("ip", 0))).toEqual([true, true, true, false]);
     expect(l.hit("other", 0)).toBe(true);
     expect(l.hit("ip", 1001)).toBe(true);
+  });
+
+  it("blocked only looks: it never counts an attempt", () => {
+    const l = createLimiter(2, 1000);
+    for (let i = 0; i < 5; i++) expect(l.blocked("ip", 0)).toBe(false);
+    l.hit("ip", 0);
+    expect(l.blocked("ip", 0)).toBe(false);
+    l.hit("ip", 0);
+    expect(l.blocked("ip", 0)).toBe(true);
+    expect(l.blocked("other", 0)).toBe(false);
+    expect(l.blocked("ip", 1000)).toBe(false); // the window is over
   });
 
   it("reset clears the counter", () => {

@@ -17,6 +17,11 @@ export function createLimiter(max: number, windowMs: number) {
       b.count += 1;
       return b.count <= max;
     },
+    /** Whether the next attempt would be refused. Doesn't count as one. */
+    blocked(key: string, now = Date.now()): boolean {
+      const b = buckets.get(key);
+      return b !== undefined && b.resetAt > now && b.count >= max;
+    },
     reset(key: string) {
       buckets.delete(key);
     },
@@ -28,5 +33,9 @@ const FIFTEEN_MIN = 15 * 60 * 1000;
 /** Per-client limit. The client key comes from X-Forwarded-For, which can be spoofed if the app is exposed directly. */
 export const loginLimiter = createLimiter(5, FIFTEEN_MIN);
 
-/** Backstop across all clients so rotating spoofed IPs can't bypass the per-client limit. */
+/**
+ * Wrong passwords across all clients. It must never keep the owner out, so a correct password is accepted even when
+ * this is used up. That also means it can't stop someone who rotates spoofed addresses from guessing on: the password
+ * itself has to be strong enough for that.
+ */
 export const globalLoginLimiter = createLimiter(30, FIFTEEN_MIN);

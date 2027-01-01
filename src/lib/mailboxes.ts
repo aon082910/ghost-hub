@@ -4,6 +4,7 @@ import { accounts, actions, breachChecks, mailboxBreaches, mailboxConnections, m
 import { decrypt, encrypt } from "./crypto";
 import { IMAP_PORT, type ImapCredentials } from "./imap";
 import { OAuthError, getOAuthProvider } from "./oauth";
+import { stopAndClaim } from "./scan/running";
 
 export type ProviderKind = "google" | "microsoft" | "imap";
 
@@ -137,8 +138,20 @@ export type DisconnectResult =
 /**
  * Remove a mailbox connection, revoking the OAuth token at the provider where that's possible,
  * then delete it. With `wipe`, also delete everything discovered from that mailbox.
+ *
+ * A scan of the mailbox is stopped first, and none can start until this is done. Otherwise it would go on filing
+ * services and senders for a mailbox the user has just removed.
  */
 export async function disconnectMailbox(mailbox: string, opts: { wipe: boolean }): Promise<DisconnectResult> {
+  const slot = await stopAndClaim(mailbox);
+  try {
+    return await removeMailbox(mailbox, opts);
+  } finally {
+    slot.release();
+  }
+}
+
+async function removeMailbox(mailbox: string, opts: { wipe: boolean }): Promise<DisconnectResult> {
   const row = await findConnection(mailbox);
   if (!row) return { found: false };
 
