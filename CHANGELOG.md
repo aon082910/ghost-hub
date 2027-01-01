@@ -3,6 +3,20 @@
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com), and the project
 uses [Semantic Versioning](https://semver.org) (0.x means the interface may still change).
 
+## [Unreleased]
+
+### Fixed
+
+- Disconnecting a mailbox stops its running scan first, so "Disconnect and delete data" leaves nothing behind.
+- A sender marked "Keep" is never unsubscribed, even if it was already waiting for review.
+- Cancelling a scan no longer waits for a mail server that has stopped answering.
+- Wrong passwords tried by others can't lock the owner out of the login page.
+
+### Security
+
+- Changing `ADMIN_PASSWORD` ends every session. Everyone has to sign in once after this update.
+- `drizzle-kit` uses a patched `esbuild` (development only).
+
 ## [0.2.1] - 2026-12-29
 
 ### Changed
