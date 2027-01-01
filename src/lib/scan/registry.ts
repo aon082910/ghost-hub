@@ -1,34 +1,27 @@
-import { randomUUID } from "node:crypto";
 import { and, desc, eq } from "drizzle-orm";
 import { getDb } from "@/db";
 import { scans } from "@/db/schema";
 import { ensureFreshCatalog } from "../breaches/store";
 import { ensureSettingsLoaded } from "../settings";
 import { describeScanError, runScan } from "./engine";
+import { claimRun, currentRun } from "./running";
 import { createSource } from "./sources";
-
-type Running = { scanId: string; controller: AbortController };
-
-// One scan per mailbox at a time. Kept on globalThis so dev hot reloads don't lose track of running scans.
-const g = globalThis as unknown as { __ghostHubScans?: Map<string, Running> };
-const running = () => (g.__ghostHubScans ??= new Map());
 
 /**
  * Start a scan in the background and return immediately. If this mailbox is already being scanned,
  * returns the running scan instead of starting a second one.
  */
 export async function startScan(mailbox: string, opts: { since?: Date; includeJunk?: boolean } = {}): Promise<{ scanId: string; alreadyRunning: boolean }> {
-  const existing = running().get(mailbox);
+  const existing = currentRun(mailbox);
   if (existing) return { scanId: existing.scanId, alreadyRunning: true };
 
   // Claim the slot synchronously, before any await, so two quick clicks can't both start a scan.
-  const entry: Running = { scanId: randomUUID(), controller: new AbortController() };
-  running().set(mailbox, entry);
+  const entry = claimRun(mailbox);
 
   try {
     await getDb().insert(scans).values({ id: entry.scanId, mailbox, since: opts.since ?? null, includeJunk: opts.includeJunk ?? false });
   } catch (err) {
-    running().delete(mailbox);
+    entry.release();
     throw err;
   }
 
@@ -47,22 +40,22 @@ export async function startScan(mailbox: string, opts: { since?: Date; includeJu
         .where(eq(scans.id, entry.scanId))
         .catch(() => {});
     } finally {
-      running().delete(mailbox);
+      entry.release();
     }
   })();
 
   return { scanId: entry.scanId, alreadyRunning: false };
 }
 
-/** Ask the running scan for this mailbox to stop after its current page. */
+/** Ask the running scan for this mailbox to stop. A page already being saved is finished first. */
 export function cancelScan(mailbox: string): boolean {
-  const r = running().get(mailbox);
+  const r = currentRun(mailbox);
   r?.controller.abort();
   return Boolean(r);
 }
 
 export function isScanning(mailbox: string): boolean {
-  return running().has(mailbox);
+  return currentRun(mailbox) !== undefined;
 }
 
 /** Scans left "running" by a crash or restart can never finish; mark them so they don't spin forever. */

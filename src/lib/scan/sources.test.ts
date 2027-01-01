@@ -420,4 +420,16 @@ describe("ImapSource", () => {
     await src.close();
     expect(closeSpy).toHaveBeenCalled();
   });
+
+  it("closing while still connecting drops the connection instead of leaving it open", async () => {
+    let refuse: (err: Error) => void = () => {};
+    const close = vi.fn(() => refuse(new Error("closed")));
+    const { client, state } = fakeClient([], {}, { connect: () => new Promise((_, reject) => (refuse = reject)), close });
+    const src = new ImapSource(client);
+    const reading = src.total();
+    await src.close();
+    expect(close).toHaveBeenCalledTimes(1);
+    expect(state.loggedOut).toBe(0);
+    await expect(reading).rejects.toThrow("closed");
+  });
 });

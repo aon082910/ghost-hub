@@ -198,6 +198,20 @@ export function describeScanError(err: unknown): string {
   return msg.length > 300 ? `${msg.slice(0, 300)}...` : msg;
 }
 
+/**
+ * Wait for the mail server, but give up the moment the scan is cancelled. A server that has gone quiet, or a long
+ * back-off between retries, would otherwise hold a cancelled scan open for minutes. Only for reading: never wrap a save.
+ */
+function orCancelled<T>(read: Promise<T>, signal?: AbortSignal): Promise<T> {
+  if (!signal) return read;
+  return new Promise<T>((resolve, reject) => {
+    const stop = () => reject(signal.reason);
+    if (signal.aborted) stop();
+    else signal.addEventListener("abort", stop, { once: true });
+    read.then(resolve, reject).finally(() => signal.removeEventListener("abort", stop));
+  });
+}
+
 export type RunScanInput = { scanId: string; mailbox: string; source: MailSource; signal?: AbortSignal; since?: Date; includeJunk?: boolean };
 
 /**
@@ -208,16 +222,21 @@ export async function runScan({ scanId, mailbox, source, signal, since, includeJ
   const db = getDb();
   const finish = (status: string, error: string | null = null) =>
     db.update(scans).set({ status, error, finishedAt: new Date() }).where(eq(scans.id, scanId));
+  let pages: AsyncIterator<MessageHeader[]> | undefined;
 
   try {
     const seenRows = await db.select({ id: messagesSeen.messageId }).from(messagesSeen).where(eq(messagesSeen.mailbox, mailbox));
     const seen = new Set(seenRows.map((r) => r.id));
 
-    const total = await source.total(since, includeJunk).catch(() => null);
+    const total = await orCancelled(source.total(since, includeJunk).catch(() => null), signal);
     // Resumed scans start at the fraction already done instead of 0.
     await db.update(scans).set({ messagesTotal: total, messagesProcessed: Math.min(seen.size, total ?? seen.size) }).where(eq(scans.id, scanId));
 
-    for await (const page of source.pages({ skip: (id) => seen.has(id), signal, since, includeJunk })) {
+    pages = source.pages({ skip: (id) => seen.has(id), signal, since, includeJunk })[Symbol.asyncIterator]();
+    for (;;) {
+      const next = await orCancelled(pages.next(), signal);
+      if (next.done) break;
+      const page = next.value;
       signal?.throwIfAborted();
       await db.transaction(async (tx) => {
         await savePage(tx, mailbox, page);
@@ -239,6 +258,13 @@ export async function runScan({ scanId, mailbox, source, signal, since, includeJ
     await finish("failed", describeScanError(err));
     return "failed";
   } finally {
-    await source.close().catch(() => {});
+    const closing = (async () => {
+      // Queued behind a read that is still waiting, so after a cancel neither of these may finish for a while.
+      const ended = pages?.return?.();
+      if (!signal?.aborted) await ended?.catch(() => {});
+      else ended?.catch(() => {});
+      await source.close();
+    })().catch(() => {});
+    if (!signal?.aborted) await closing;
   }
 }
