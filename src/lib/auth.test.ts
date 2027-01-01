@@ -102,6 +102,17 @@ describe("rate limiter", () => {
     expect(l.hit("ip", 1001)).toBe(true);
   });
 
+  it("blocked only looks: it never counts an attempt", () => {
+    const l = createLimiter(2, 1000);
+    for (let i = 0; i < 5; i++) expect(l.blocked("ip", 0)).toBe(false);
+    l.hit("ip", 0);
+    expect(l.blocked("ip", 0)).toBe(false);
+    l.hit("ip", 0);
+    expect(l.blocked("ip", 0)).toBe(true);
+    expect(l.blocked("other", 0)).toBe(false);
+    expect(l.blocked("ip", 1000)).toBe(false); // the window is over
+  });
+
   it("reset clears the counter", () => {
     const l = createLimiter(1, 1000);
     l.hit("ip", 0);

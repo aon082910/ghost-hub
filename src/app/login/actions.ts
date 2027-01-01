@@ -13,6 +13,8 @@ import {
 
 export type LoginState = { error?: string };
 
+const TOO_MANY = "Too many attempts. Try again in 15 minutes.";
+
 async function clientKey() {
   const h = await headers();
   return h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "local";
@@ -20,15 +22,14 @@ async function clientKey() {
 
 export async function login(_prev: LoginState, formData: FormData): Promise<LoginState> {
   const key = await clientKey();
-  // Evaluate both so every attempt is counted against each limiter.
-  const allowed = [loginLimiter.hit(key), globalLoginLimiter.hit("global")];
-  if (!allowed.every(Boolean)) {
-    return { error: "Too many attempts. Try again in 15 minutes." };
-  }
+  // No await between checking a limit and counting against it, or parallel requests could slip past.
+  if (loginLimiter.blocked(key)) return { error: TOO_MANY };
 
   const password = formData.get("password");
   if (typeof password !== "string" || !checkAdminPassword(password)) {
-    return { error: "Incorrect password." };
+    // Evaluate both so every wrong password is counted against each limiter.
+    const allowed = [loginLimiter.hit(key), globalLoginLimiter.hit("global")];
+    return { error: allowed.every(Boolean) ? "Incorrect password." : TOO_MANY };
   }
 
   loginLimiter.reset(key);
